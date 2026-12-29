@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Palm Resort</title>
+    <script src="script/aframe.min.js"></script>
+    <script src="script/chair.js"></script>
+    <script src="script/door.js"></script>
+    <script src="script/resort.js"></script>
+    <script src="script/evening.js"></script>
+    <script src="script/extras.js"></script>
+    <script src="script/people.js"></script>
+</head>
+<body>
+    <div id="menu">
+        <button data-go="0 25">Entrance</button>
+        <button data-go="5 17" data-info="reception">Reception</button>
+        <button data-go="-9 14" data-info="restaurant">Restaurant</button>
+        <button data-go="5 4 90" data-info="chalets">Chalets</button>
+        <button data-go="0 -9" data-info="pool">Pool</button>
+        <button data-go="-9 -2" data-info="garden">Garden</button>
+        <button id="night">Day / Night</button>
+    </div>
+    <div id="info" hidden></div>
+
+    
+    <a-scene cursor="rayOrigin: mouse" raycaster="objects: .clickable" renderer="antialias: true">
+        <a-light id="ambient" type="ambient" intensity="2.2"></a-light>
+        <a-light id="sun" type="directional" intensity="1.4" position="4 10 6"></a-light>
+        <a-light class="lamp" type="point" color="#FFC766" intensity="0" distance="12" position="7 2.4 3"></a-light>
+        <a-light class="lamp" type="point" color="#FFC766" intensity="0" distance="12" position="7 2.4 -5"></a-light>
+        <!-- Sky -->
+        <a-sky id="sky" color="#87CEEB"></a-sky>
+
+        <!-- Sand and path -->
+        <a-plane position="0 0 0" material="src: textures/sand.jpg; repeat: 20 20" width="60" height="60" rotation="-90 0 0"></a-plane>
+        <a-plane position="0 0.01 8" material="src: textures/stone.jpg; repeat: 2 26" width="3" height="40" rotation="-90 0 0"></a-plane>
+
+        <!-- Visitor -->
+        <a-entity id="rig" position="0 0 25">
+            <a-camera position="0 1.6 0"></a-camera>
+        </a-entity>
+
+        <!-- Entrance -->
+        <a-box position="-3 2 18" width="0.6" height="4" depth="0.6" color="#8B5A2B"></a-box>
+        <a-box position="3 2 18" width="0.6" height="4" depth="0.6" color="#8B5A2B"></a-box>
+        <a-box position="0 4.3 18" width="7" height="0.6" depth="0.8" color="#8B5A2B"></a-box>
+        <a-entity label="text: Golden Palm Resort; width: 6; height: 0.55" position="0 4.3 18.42"></a-entity>
+
+        <!-- Reception -->
+        <a-box position="5 0.5 14" width="3" height="1" depth="0.8" color="#A0522D"></a-box>
+        <a-box position="5 1.05 14" width="3.2" height="0.1" depth="1" color="#F5F5DC"></a-box>
+        <a-cylinder position="3.2 1.5 13" radius="0.1" height="3" color="#8B5A2B"></a-cylinder>
+        <a-cylinder position="6.8 1.5 13" radius="0.1" height="3" color="#8B5A2B"></a-cylinder>
+        <a-cylinder position="3.2 1.5 15" radius="0.1" height="3" color="#8B5A2B"></a-cylinder>
+        <a-cylinder position="6.8 1.5 15" radius="0.1" height="3" color="#8B5A2B"></a-cylinder>
+        <a-cone position="5 3.75 14" radius-bottom="2.8" radius-top="0" height="1.5" segments-radial="8" material="src: textures/thatch.jpg; repeat: 6 2"></a-cone>
+
+        <!-- Restaurant -->
+        <a-plane position="-9 0.02 6" width="10" height="10" material="src: textures/wood.jpg; repeat: 4 4" rotation="-90 0 0"></a-plane>
+        <a-entity position="-9 0 3.5">
+            <a-cylinder position="0 0.5 0" radius="0.1" height="1" color="#8B5A2B"></a-cylinder>
+            <a-cylinder position="0 1.05 0" radius="1" height="0.1" color="#F5F5DC"></a-cylinder>
+            <a-entity chair position="1.5 0 0"></a-entity>
+            <a-entity chair position="-1.5 0 0" rotation="0 180 0"></a-entity>
+        </a-entity>
+        <a-entity position="-9 0 8.5">
+            <a-cylinder position="0 0.5 0" radius="0.1" height="1" color="#8B5A2B"></a-cylinder>
+            <a-cylinder position="0 1.05 0" radius="1" height="0.1" color="#F5F5DC"></a-cylinder>
+            <a-entity chair position="1.5 0 0"></a-entity>
+            <a-entity chair position="-1.5 0 0" rotation="0 180 0"></a-entity>
+        </a-entity>
+        <a-cylinder position="-13.5 1.75 1.5" radius="0.15" height="3.5" color="#8B5A2B"></a-cylinder>
+        <a-cylinder position="-4.5 1.75 1.5" radius="0.15" height="3.5" color="#8B5A2B"></a-cylinder>
+        <a-cylinder position="-13.5 1.75 10.5" radius="0.15" height="3.5" color="#8B5A2B"></a-cylinder>
+        <a-cylinder position="-4.5 1.75 10.5" radius="0.15" height="3.5" color="#8B5A2B"></a-cylinder>
+        <a-cone position="-9 4.5 6" radius-bottom="7.4" radius-top="0" height="2" segments-radial="4" rotation="0 45 0" material="src: textures/thatch.jpg; repeat: 6 2"></a-cone>
+
+        <!-- Chalet 1 -->
+        <a-entity position="10 0 4">
+            <!-- Deck and walls -->
+            <a-box position="0 0.1 0" width="5" height="0.2" depth="5" material="src: textures/wood.jpg; repeat: 2 2"></a-box>
+            <a-box position="2.4 1.7 0" width="0.2" height="3" depth="5" color="#F3E5C8"></a-box>
+            <a-box position="0 1.7 -2.4" width="5" height="3" depth="0.2" color="#F3E5C8"></a-box>
+            <a-box position="0 1.7 2.4" width="5" height="3" depth="0.2" color="#F3E5C8"></a-box>
+            <!-- Front wall with doorway -->
+            <a-box position="-2.4 1.7 -1.55" width="0.2" height="3" depth="1.9" color="#F3E5C8"></a-box>
+            <a-box position="-2.4 1.7 1.55" width="0.2" height="3" depth="1.9" color="#F3E5C8"></a-box>
+            <a-box position="-2.4 2.9 0" width="0.2" height="0.6" depth="1.2" color="#F3E5C8"></a-box>
+            <!-- Sliding door, just in front of the wall -->
+            <a-box position="-2.56 1.4 0" width="0.1" height="2.4" depth="1.2" color="#6B3E1F" sliding-door></a-box>
+            <a-entity bedroom></a-entity>
+            <!-- Lamp and thatched roof -->
+            <a-sphere position="-2.65 2.4 -1" radius="0.14" color="#FFC766" shader="flat" segments-width="8" segments-height="8"></a-sphere>
+            <a-cone position="0 4.1 0" radius-bottom="4.1" radius-top="0" height="1.8" segments-radial="4" rotation="0 45 0" material="src: textures/thatch.jpg; repeat: 6 2"></a-cone>
+        </a-entity>
+
+        <!-- Chalet 2 -->
+        <a-entity position="10 0 -4">
+            <!-- Deck and walls -->
+            <a-box position="0 0.1 0" width="5" height="0.2" depth="5" material="src: textures/wood.jpg; repeat: 2 2"></a-box>
+            <a-box position="2.4 1.7 0" width="0.2" height="3" depth="5" color="#F3E5C8"></a-box>
+            <a-box position="0 1.7 -2.4" width="5" height="3" depth="0.2" color="#F3E5C8"></a-box>
+            <a-box position="0 1.7 2.4" width="5" height="3" depth="0.2" color="#F3E5C8"></a-box>
+            <!-- Front wall with doorway -->
+            <a-box position="-2.4 1.7 -1.55" width="0.2" height="3" depth="1.9" color="#F3E5C8"></a-box>
+            <a-box position="-2.4 1.7 1.55" width="0.2" height="3" depth="1.9" color="#F3E5C8"></a-box>
+            <a-box position="-2.4 2.9 0" width="0.2" height="0.6" depth="1.2" color="#F3E5C8"></a-box>
+            <!-- Sliding door, just in front of the wall -->
+            <a-box position="-2.56 1.4 0" width="0.1" height="2.4" depth="1.2" color="#6B3E1F" sliding-door></a-box>
+            <a-entity bedroom></a-entity>
+            <!-- Lamp and thatched roof -->
+            <a-sphere position="-2.65 2.4 -1" radius="0.14" color="#FFC766" shader="flat" segments-width="8" segments-height="8"></a-sphere>
+            <a-cone position="0 4.1 0" radius-bottom="4.1" radius-top="0" height="1.8" segments-radial="4" rotation="0 45 0" material="src: textures/thatch.jpg; repeat: 6 2"></a-cone>
+        </a-entity>
+
+        <!-- Pool, garden, palms and clouds (built in resort.js) -->
+        <a-entity resort-pool position="0 0 -18"></a-entity>
+        <a-entity garden position="-9 0 -8"></a-entity>
+        <a-entity palm position="-4.5 0 22"></a-entity>
+        <a-entity palm position="4.5 0 22"></a-entity>
+        <a-entity palm position="-2.8 0 1"></a-entity>
+        <a-entity palm position="2.8 0 9"></a-entity>
+        <a-entity palm position="-2.8 0 -11"></a-entity>
+        <a-entity palm position="2.8 0 -8"></a-entity>
+        <a-entity cloud position="-20 14 -20"></a-entity>
+        <a-entity cloud position="5 16 -25"></a-entity>
+        <a-entity cloud position="18 13 -5"></a-entity>
+
+        <a-entity sea position="0 0 -60"></a-entity>
+        <a-entity evening-glow></a-entity>
+
+    </a-scene>
+    <style>
+        #menu { position: fixed; top: 10px; left: 10px; z-index: 10; display: flex; flex-wrap: wrap; gap: 6px; }
+        #menu button { padding: 8px 12px; border: 0; border-radius: 6px; background: #5C3317; color: #fff; cursor: pointer; }
+        #info { position: fixed; left: 10px; bottom: 10px; z-index: 10; max-width: 320px; padding: 12px; border-radius: 8px; background: rgba(255,248,230,.95); color: #3a2210; font-family: sans-serif; }
+    </style>
+</body>
+</html>
